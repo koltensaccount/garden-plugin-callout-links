@@ -409,18 +409,27 @@
           showNode(localPreview);
           return;
         }
+        restoreNativeTooltip();
+        return;
       }
 
+      suppressNativeTooltip();
       parsed.hash = "";
       var key = parsed.href;
       getCachedDoc(key)
         .then(function (doc) {
+          if (req !== previewReq) return;
           var remoteTarget = doc.getElementById(anchorId);
           var remotePreview = extractCalloutPreview(remoteTarget, allowedTypes);
-          if (remotePreview) showNode(remotePreview);
+          if (remotePreview) {
+            showNode(remotePreview);
+          } else {
+            restoreNativeTooltip();
+          }
         })
         .catch(function () {
           docCache.delete(key);
+          if (req === previewReq) restoreNativeTooltip();
         });
     }
 

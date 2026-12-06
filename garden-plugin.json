@@ -1,7 +1,7 @@
 {
   "id": "callout-links",
   "name": "Callout Links",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Seamless unframed callout embeds, clickable source titles, jump highlights, callout hover previews, and print/PDF hygiene for Obsidian Callout Links.",
   "author": "Kolten",
   "hooks": "index.js",
